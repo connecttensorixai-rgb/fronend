@@ -83,6 +83,20 @@ export default function Navbar() {
       },
     },
     {
+      label: 'AI Agents',
+      href: '/ai.html#/ai-agents',
+      onClick: () => {
+        window.location.assign('/ai.html#/ai-agents');
+      },
+    },
+    {
+      label: 'AI Automation',
+      href: '/ai.html#/ai-automation',
+      onClick: () => {
+        window.location.assign('/ai.html#/ai-automation');
+      },
+    },
+    {
       label: 'Contact',
       href: '#/contact',
       onClick: () => {
@@ -127,7 +141,7 @@ export default function Navbar() {
         </a>
 
         {/* Navigation Links */}
-        <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
+        <div className="hidden xl:flex items-center space-x-5">
           {navItems.map((item, idx) => {
             const isActive =
               (item.label === 'Home' && currentRoute === 'home') ||
@@ -145,7 +159,7 @@ export default function Navbar() {
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
                 style={{ '--sans-weight': hoveredIdx === idx ? 700 : 400 }}
-                className={`var-sans text-base py-2 relative transition-colors duration-300 ${isActive ? 'text-brand-orange' : 'text-slate-700 hover:text-slate-900'
+                className={`var-sans whitespace-nowrap text-base py-2 relative transition-colors duration-300 ${isActive ? 'text-brand-orange' : 'text-slate-700 hover:text-slate-900'
                   }`}
               >
                 {item.label}
@@ -178,7 +192,7 @@ export default function Navbar() {
           {/* Mobile Hamburger Toggle Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2.5 rounded-xl border border-slate-200/50 bg-white/70 backdrop-blur-md hover:bg-slate-50 text-slate-800 hover:text-brand-orange transition-all focus:outline-none focus:ring-2 focus:ring-brand-orange/30 z-50 relative"
+            className="xl:hidden p-2.5 rounded-xl border border-slate-200/50 bg-white/70 backdrop-blur-md hover:bg-slate-50 text-slate-800 hover:text-brand-orange transition-all focus:outline-none focus:ring-2 focus:ring-brand-orange/30 z-50 relative"
             aria-label="Toggle Menu"
           >
             <svg
@@ -200,7 +214,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 z-40 bg-white/95 backdrop-blur-md md:hidden transition-all duration-500 flex flex-col justify-between pt-28 px-6 pb-12 ${
+        className={`fixed inset-0 z-40 bg-white/95 backdrop-blur-md xl:hidden overflow-y-auto transition-all duration-500 flex flex-col justify-between pt-28 px-6 pb-12 ${
           mobileMenuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-10 pointer-events-none'
         }`}
       >
